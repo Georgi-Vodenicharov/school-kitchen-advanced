@@ -42,7 +42,10 @@ INSTALLED_APPS = [
     'menu',
     'daily_menus',
     'orders',
+    'accounts',
 ]
+
+AUTH_USER_MODEL = 'accounts.SchoolUser'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
