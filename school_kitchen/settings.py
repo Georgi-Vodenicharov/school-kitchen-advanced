@@ -47,6 +47,11 @@ INSTALLED_APPS = [
 
 AUTH_USER_MODEL = 'accounts.SchoolUser'
 
+
+LOGIN_URL = 'accounts:login'
+LOGIN_REDIRECT_URL = 'common:home'
+LOGOUT_REDIRECT_URL = 'common:home'
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',

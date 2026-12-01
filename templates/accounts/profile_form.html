@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Редакция на профила{% endblock %}
+
+{% block content %}
+<div class="form-page narrow">
+    <h1>Редакция на профила</h1>
+    <p class="muted">Потребителското име не може да се сменя.</p>
+
+    {% url 'accounts:profile' as cancel_url %}
+    {% include 'partials/_form.html' with submit_label="Запази промените" %}
+</div>
+{% endblock %}

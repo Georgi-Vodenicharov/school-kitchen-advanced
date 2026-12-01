@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="form-page narrow">
+    <div class="auth-head">
+        <p class="eyebrow">Нов профил</p>
+        <h1>Регистрация</h1>
+        <p class="muted">С профил можеш да поръчваш обяд, да плащаш и да следиш поръчките си. Полетата със <span class="req">*</span> са задължителни.</p>
+    </div>
+
+    {% include 'partials/_form.html' with submit_label="Създай профил" %}
+
+    <p class="hint center">Вече имаш профил? <a href="{% url 'accounts:login' %}">Влез</a></p>
+</div>
+{% endblock %}

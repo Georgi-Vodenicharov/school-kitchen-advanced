@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Моят профил{% endblock %}
+
+{% block content %}
+<section class="profile-card card card-pad">
+    <div class="profile-head">
+        <span class="avatar big" aria-hidden="true">{{ profile_user.username|first|upper }}</span>
+        <div>
+            <p class="eyebrow">Моят профил</p>
+            <h1>{{ profile_user.get_full_name|default:profile_user.username }}</h1>
+            <p class="muted">@{{ profile_user.username }}</p>
+            <div class="tags">
+                {% for group in profile_user.groups.all %}
+                    <span class="tag">{{ group.name }}</span>
+                {% empty %}
+                    <span class="tag tag-muted">без група</span>
+                {% endfor %}
+                {% if profile_user.is_superuser %}<span class="tag tag-accent">администратор</span>{% endif %}
+            </div>
+        </div>
+    </div>
+
+    <dl class="facts">
+        <div><dt>Клас</dt><dd>{{ profile_user.class_group|default:"—" }}</dd></div>
+        <div><dt>Имейл</dt><dd>{{ profile_user.email|default:"—" }}</dd></div>
+        <div><dt>Регистриран</dt><dd>{{ profile_user.date_joined|date:"d.m.Y" }}</dd></div>
+        <div><dt>Последен вход</dt><dd>{{ profile_user.last_login|date:"d.m.Y H:i"|default:"—" }}</dd></div>
+    </dl>
+
+    <div class="detail-actions">
+        <a class="btn btn-primary" href="{% url 'accounts:profile-edit' %}">Редактирай профила</a>
+        <a class="btn btn-ghost" href="{% url 'orders:list' %}">Към поръчките</a>
+    </div>
+</section>
+{% endblock %}

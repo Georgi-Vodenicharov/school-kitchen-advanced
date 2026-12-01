@@ -21,7 +21,19 @@
             <li><a class="{% nav_active 'orders' %}" href="{% url 'orders:list' %}">Поръчки</a></li>
             <li><a href="{% url 'orders:kitchen' %}">Кухня</a></li>
             <li><a href="{% url 'common:about' %}">За нас</a></li>
-            <li><a class="btn btn-accent btn-sm" href="{% url 'orders:create' %}">+ Нова поръчка</a></li>
+            {% if user.is_authenticated %}
+                <li><a class="{% nav_active 'accounts' %}" href="{% url 'accounts:profile' %}">&#128100; {{ user.username }}</a></li>
+                <li>
+                    <form method="post" action="{% url 'accounts:logout' %}" class="nav-form">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link-btn">Изход</button>
+                    </form>
+                </li>
+                <li><a class="btn btn-accent btn-sm" href="{% url 'orders:create' %}">+ Нова поръчка</a></li>
+            {% else %}
+                <li><a href="{% url 'accounts:login' %}">Вход</a></li>
+                <li><a class="btn btn-accent btn-sm" href="{% url 'accounts:register' %}">Регистрация</a></li>
+            {% endif %}
         </ul>
     </nav>
 </header>
