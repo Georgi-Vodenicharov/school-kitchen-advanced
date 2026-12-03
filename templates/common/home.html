@@ -27,7 +27,9 @@
             <a class="btn btn-primary btn-sm" href="{% url 'daily_menus:detail' today_menu.pk %}">Цялото меню &rarr;</a>
         {% else %}
             <p class="muted">За днес все още няма публикувано меню.</p>
-            <a class="btn btn-primary btn-sm" href="{% url 'daily_menus:create' %}">Създай меню</a>
+            {% if perms.daily_menus.add_dailymenu %}
+                <a class="btn btn-primary btn-sm" href="{% url 'daily_menus:create' %}">Създай меню</a>
+            {% endif %}
         {% endif %}
     </aside>
 </section>
@@ -41,10 +43,10 @@
         <span class="stat-value">{{ orders_today_count }}</span>
         <span class="stat-label">поръчки за днес</span>
     </a>
-    <a class="stat-card" href="{% url 'orders:kitchen' %}">
+    {% if perms.orders.change_order %}<a class="stat-card" href="{% url 'orders:kitchen' %}">{% else %}<div class="stat-card">{% endif %}
         <span class="stat-value">{{ active_orders_count }}</span>
         <span class="stat-label">активни поръчки в кухнята</span>
-    </a>
+    {% if perms.orders.change_order %}</a>{% else %}</div>{% endif %}
 </section>
 
 <div class="two-col">
@@ -88,7 +90,7 @@
                 {% endfor %}
             </ul>
         {% else %}
-            {% url 'daily_menus:create' as add_menu_url %}
+            {% if perms.daily_menus.add_dailymenu %}{% url 'daily_menus:create' as add_menu_url %}{% endif %}
             {% include 'partials/_empty_state.html' with message="Няма предстоящи менюта." action_url=add_menu_url action_label="Създай меню" %}
         {% endif %}
     </section>

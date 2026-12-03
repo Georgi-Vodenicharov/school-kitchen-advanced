@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Страницата не е намерена{% endblock %}
 
 {% block content %}
 <section class="error-page">
-    <p class="error-code">4<span class="error-plate" aria-hidden="true">&#127869;</span>4</p>
+    <p class="error-code">4<img src="{% static 'img/kitchen-logo.svg' %}" alt="" aria-hidden="true" style="height: .85em; width: auto;">4</p>
     <h1>Тази чиния е празна.</h1>
     <p class="lead">Страницата, която търсиш, не съществува, преместена е или обектът е изтрит.</p>
     <div class="hero-actions center">

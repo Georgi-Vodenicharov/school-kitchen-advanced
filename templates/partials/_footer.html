@@ -22,7 +22,7 @@
             <ul>
                 <li><a href="{% url 'orders:create' %}">Нова поръчка</a></li>
                 <li><a href="{% url 'orders:list' %}">Всички поръчки</a></li>
-                <li><a href="{% url 'orders:kitchen' %}">Табло на кухнята</a></li>
+                {% if perms.orders.change_order %}<li><a href="{% url 'orders:kitchen' %}">Табло на кухнята</a></li>{% endif %}
             </ul>
         </div>
         <div>

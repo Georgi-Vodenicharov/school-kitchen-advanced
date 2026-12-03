@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.urls import reverse_lazy
 from django.utils import timezone
@@ -41,7 +42,8 @@ class DailyMenuDetailView(DetailView):
         return context
 
 
-class DailyMenuCreateView(SuccessMessageMixin, CreateView):
+class DailyMenuCreateView(PermissionRequiredMixin, SuccessMessageMixin, CreateView):
+    permission_required = 'daily_menus.add_dailymenu'
     model = DailyMenu
     form_class = DailyMenuForm
     template_name = 'daily_menus/dailymenu_form.html'
@@ -50,7 +52,8 @@ class DailyMenuCreateView(SuccessMessageMixin, CreateView):
         return f'Менюто за {self.object.date:%d.%m.%Y} беше публикувано.'
 
 
-class DailyMenuUpdateView(SuccessMessageMixin, UpdateView):
+class DailyMenuUpdateView(PermissionRequiredMixin, SuccessMessageMixin, UpdateView):
+    permission_required = 'daily_menus.change_dailymenu'
     model = DailyMenu
     form_class = DailyMenuForm
     template_name = 'daily_menus/dailymenu_form.html'
@@ -59,7 +62,9 @@ class DailyMenuUpdateView(SuccessMessageMixin, UpdateView):
         return f'Менюто за {self.object.date:%d.%m.%Y} беше запазено.'
 
 
-class DailyMenuDeleteView(InstanceDeleteFormMixin, ProtectedDeleteMixin, SuccessMessageMixin, DeleteView):
+class DailyMenuDeleteView(PermissionRequiredMixin, InstanceDeleteFormMixin, ProtectedDeleteMixin, SuccessMessageMixin,
+                            DeleteView):
+    permission_required = 'daily_menus.delete_dailymenu'
     model = DailyMenu
     form_class = DailyMenuDeleteForm
     template_name = 'daily_menus/dailymenu_confirm_delete.html'

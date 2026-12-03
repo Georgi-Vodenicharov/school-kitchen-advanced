@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import PermissionRequiredMixin, LoginRequiredMixin
 from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import Q
@@ -56,7 +57,7 @@ class OrderDetailView(DetailView):
         return context
 
 
-class OrderCreateView(SuccessMessageMixin, CreateView):
+class OrderCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     model = Order
     form_class = OrderCreateForm
     template_name = 'orders/order_form.html'
@@ -67,6 +68,10 @@ class OrderCreateView(SuccessMessageMixin, CreateView):
         if menu.isdigit():
             initial['daily_menu'] = menu
         return initial
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
 
     def get_success_url(self):
         return reverse('orders:item-add', kwargs={'pk': self.object.pk})
@@ -82,21 +87,24 @@ class OrderUpdateView(OrderEditableRequiredMixin, SuccessMessageMixin, UpdateVie
     success_message = 'Данните за поръчката са запазени.'
 
 
-class OrderDeleteView(SuccessMessageMixin, DeleteView):
+class OrderDeleteView(PermissionRequiredMixin, SuccessMessageMixin, DeleteView):
+    permission_required = 'orders.delete_order'
     model = Order
     template_name = 'orders/order_confirm_delete.html'
     success_url = reverse_lazy('orders:list')
     success_message = 'Поръчката беше изтрита.'
 
 
-class OrderStatusUpdateView(SuccessMessageMixin, UpdateView):
+class OrderStatusUpdateView(PermissionRequiredMixin, SuccessMessageMixin, UpdateView):
+    permission_required = 'orders.change_order'
     model = Order
     form_class = OrderStatusForm
     template_name = 'orders/order_status_form.html'
     success_message = 'Статусът на поръчката беше променен.'
 
 
-class OrderAdvanceStatusView(View):
+class OrderAdvanceStatusView(PermissionRequiredMixin, View):
+    permission_required = 'orders.change_order'
     http_method_names = ['post']
 
     def post(self, request, pk):
@@ -155,7 +163,6 @@ class OrderItemDeleteView(OrderEditableRequiredMixin, SuccessMessageMixin, Delet
         return reverse('orders:detail', kwargs={'pk': self.order.pk})
 
 
-
 class OrderPaymentView(OrderEditableRequiredMixin, FormView):
     form_class = PaymentForm
     template_name = 'orders/order_payment.html'
@@ -191,8 +198,8 @@ class OrderReceiptView(DetailView):
         return self.render_to_response(self.get_context_data(object=self.object))
 
 
-
-class KitchenBoardView(TemplateView):
+class KitchenBoardView(PermissionRequiredMixin, TemplateView):
+    permission_required = 'orders.change_order'
     template_name = 'orders/kitchen_board.html'
     board_statuses = (Order.Status.NEW, Order.Status.PREPARING, Order.Status.READY)
 

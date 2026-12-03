@@ -10,7 +10,7 @@
         {% with total=page_obj.paginator.count %}<p class="muted">Намерени: {{ total }}</p>{% endwith %}
     </div>
     <div class="head-actions">
-        <a class="btn btn-ghost" href="{% url 'orders:kitchen' %}">Табло на кухнята</a>
+        {% if perms.orders.change_order %}<a class="btn btn-ghost" href="{% url 'orders:kitchen' %}">Табло на кухнята</a>{% endif %}
         <a class="btn btn-primary" href="{% url 'orders:create' %}">+ Нова поръчка</a>
     </div>
 </div>

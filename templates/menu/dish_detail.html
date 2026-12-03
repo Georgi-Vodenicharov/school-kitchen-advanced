@@ -50,10 +50,12 @@
             {% endfor %}
         </ul>
 
-        <div class="detail-actions">
-            <a class="btn btn-ghost" href="{% url 'menu:dish-edit' dish.pk %}">Редактирай</a>
-            <a class="btn btn-danger-ghost" href="{% url 'menu:dish-delete' dish.pk %}">Изтрий</a>
-        </div>
+        {% if perms.menu.change_dish or perms.menu.delete_dish %}
+            <div class="detail-actions">
+                {% if perms.menu.change_dish %}<a class="btn btn-ghost" href="{% url 'menu:dish-edit' dish.pk %}">Редактирай</a>{% endif %}
+                {% if perms.menu.delete_dish %}<a class="btn btn-danger-ghost" href="{% url 'menu:dish-delete' dish.pk %}">Изтрий</a>{% endif %}
+            </div>
+        {% endif %}
     </div>
 </article>
 {% endblock %}

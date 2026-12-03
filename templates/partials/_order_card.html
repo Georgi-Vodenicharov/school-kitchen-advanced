@@ -17,7 +17,7 @@
     {% if order.note %}<p class="order-note">&#9998; {{ order.note|truncatechars:60 }}</p>{% endif %}
     <footer class="order-card-foot">
         <span class="price">{{ order.total|euro }}</span>
-        {% if show_actions and order.next_status_label %}
+        {% if show_actions and order.next_status_label and perms.orders.change_order %}
             <form method="post" action="{% url 'orders:advance' order.pk %}">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.path }}">

@@ -35,8 +35,8 @@
                 <a class="btn btn-accent" href="{% url 'orders:create' %}?menu={{ menu.pk }}">Поръчай от това меню</a>
             {% endif %}
             <a class="btn btn-ghost" href="{% url 'orders:list' %}?menu={{ menu.pk }}">Поръчки ({{ menu.orders.count }})</a>
-            <a class="btn btn-ghost" href="{% url 'daily_menus:edit' menu.pk %}">Редактирай</a>
-            <a class="btn btn-danger-ghost" href="{% url 'daily_menus:delete' menu.pk %}">Изтрий</a>
+            {% if perms.daily_menus.change_dailymenu %}<a class="btn btn-ghost" href="{% url 'daily_menus:edit' menu.pk %}">Редактирай</a>{% endif %}
+            {% if perms.daily_menus.delete_dailymenu %}<a class="btn btn-danger-ghost" href="{% url 'daily_menus:delete' menu.pk %}">Изтрий</a>{% endif %}
         </div>
     </footer>
 </div>

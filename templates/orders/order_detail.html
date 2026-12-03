@@ -85,15 +85,19 @@
                 {% else %}
                     <p class="muted small">Поръчката е платена и не може да се променя.</p>
                 {% endif %}
-                {% if order.is_paid and order.next_status_label %}
+                {% if order.is_paid and order.next_status_label and perms.orders.change_order %}
                     <form method="post" action="{% url 'orders:advance' order.pk %}">
                         {% csrf_token %}
                         <input type="hidden" name="next" value="{{ request.path }}">
                         <button type="submit" class="btn btn-primary full">&rarr; {{ order.next_status_label }}</button>
                     </form>
                 {% endif %}
-                <a class="btn btn-ghost" href="{% url 'orders:status' order.pk %}">Смени статуса</a>
-                <a class="btn btn-danger-ghost" href="{% url 'orders:delete' order.pk %}">Изтрий поръчката</a>
+                {% if perms.orders.change_order %}
+                    <a class="btn btn-ghost" href="{% url 'orders:status' order.pk %}">Смени статуса</a>
+                {% endif %}
+                {% if perms.orders.delete_order %}
+                    <a class="btn btn-danger-ghost" href="{% url 'orders:delete' order.pk %}">Изтрий поръчката</a>
+                {% endif %}
             </div>
         </div>
         <p class="muted small">Последна промяна: {{ order.updated_at|timesince }} назад</p>

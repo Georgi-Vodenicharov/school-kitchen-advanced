@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Нямаш достъп{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <p class="error-code">4<img src="{% static 'img/kitchen-logo.svg' %}" alt="" aria-hidden="true" style="height: .85em; width: auto;">3</p>
+    <h1>Тук влиза само персоналът на кухнята.</h1>
+    <p class="lead">
+        {% if user.is_authenticated %}
+            Профилът ти няма права за тази страница. Ако смяташ, че това е грешка, обърни се към администратора.
+        {% else %}
+            Влез с профил, който има достъп до тази страница.
+        {% endif %}
+    </p>
+    <div class="hero-actions center">
+        <a class="btn btn-primary" href="{% url 'common:home' %}">Към началото</a>
+        {% if not user.is_authenticated %}
+            <a class="btn btn-ghost" href="{% url 'accounts:login' %}">Вход</a>
+        {% else %}
+            <a class="btn btn-ghost" href="{% url 'daily_menus:list' %}">Дневно меню</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

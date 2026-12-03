@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import Max, Q
 from django.urls import reverse_lazy
@@ -50,7 +51,8 @@ class DishDetailView(DetailView):
     context_object_name = 'dish'
 
 
-class DishCreateView(SuccessMessageMixin, CreateView):
+class DishCreateView(PermissionRequiredMixin, SuccessMessageMixin, CreateView):
+    permission_required = 'menu.add_dish'
     model = Dish
     form_class = DishForm
     template_name = 'menu/dish_form.html'
@@ -63,14 +65,16 @@ class DishCreateView(SuccessMessageMixin, CreateView):
         return initial
 
 
-class DishUpdateView(SuccessMessageMixin, UpdateView):
+class DishUpdateView(PermissionRequiredMixin, SuccessMessageMixin, UpdateView):
+    permission_required = 'menu.change_dish'
     model = Dish
     form_class = DishForm
     template_name = 'menu/dish_form.html'
     success_message = 'Промените по „%(name)s“ са запазени.'
 
 
-class DishDeleteView(InstanceDeleteFormMixin, ProtectedDeleteMixin, SuccessMessageMixin, DeleteView):
+class DishDeleteView(PermissionRequiredMixin, InstanceDeleteFormMixin, ProtectedDeleteMixin, SuccessMessageMixin, DeleteView):
+    permission_required = 'menu.delete_dish'
     model = Dish
     form_class = DishDeleteForm
     template_name = 'menu/dish_confirm_delete.html'
@@ -85,7 +89,8 @@ class CategoryListView(ListView):
     context_object_name = 'categories'
 
 
-class CategoryCreateView(SuccessMessageMixin, CreateView):
+class CategoryCreateView(PermissionRequiredMixin, SuccessMessageMixin, CreateView):
+    permission_required = 'menu.add_category'
     model = Category
     form_class = CategoryForm
     template_name = 'menu/category_form.html'
@@ -98,7 +103,8 @@ class CategoryCreateView(SuccessMessageMixin, CreateView):
         return initial
 
 
-class CategoryUpdateView(SuccessMessageMixin, UpdateView):
+class CategoryUpdateView(PermissionRequiredMixin, SuccessMessageMixin, UpdateView):
+    permission_required = 'menu.change_category'
     model = Category
     form_class = CategoryForm
     template_name = 'menu/category_form.html'
@@ -112,7 +118,8 @@ class AllergenListView(ListView):
     context_object_name = 'allergens'
 
 
-class AllergenCreateView(SuccessMessageMixin, CreateView):
+class AllergenCreateView(PermissionRequiredMixin, SuccessMessageMixin, CreateView):
+    permission_required = 'menu.add_allergen'
     model = Allergen
     form_class = AllergenForm
     template_name = 'menu/allergen_form.html'

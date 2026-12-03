@@ -10,6 +10,6 @@ class OrderItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ('pk', 'customer_name', 'class_group', 'status', 'paid_at')
+    list_display = ('pk', 'user', 'customer_name', 'class_group', 'status', 'paid_at')
     list_filter = ('status', 'payment_method')
     inlines = [OrderItemInline]

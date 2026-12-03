@@ -11,7 +11,7 @@
     <div class="head-actions">
         <a class="btn btn-ghost" href="{% url 'menu:category-list' %}">Категории</a>
         <a class="btn btn-ghost" href="{% url 'menu:allergen-list' %}">Алергени</a>
-        <a class="btn btn-primary" href="{% url 'menu:dish-create' %}">+ Ново ястие</a>
+        {% if perms.menu.add_dish %}<a class="btn btn-primary" href="{% url 'menu:dish-create' %}">+ Ново ястие</a>{% endif %}
     </div>
 </div>
 
@@ -55,7 +55,7 @@
     </div>
     {% include 'partials/_pagination.html' %}
 {% else %}
-    {% url 'menu:dish-create' as add_dish_url %}
+    {% if perms.menu.add_dish %}{% url 'menu:dish-create' as add_dish_url %}{% endif %}
     {% include 'partials/_empty_state.html' with message="Няма ястия, които отговарят на филтрите." action_url=add_dish_url action_label="Добави ястие" %}
 {% endif %}
 {% endblock %}

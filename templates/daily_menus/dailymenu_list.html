@@ -8,7 +8,7 @@
         <h1>Дневни менюта</h1>
         <p class="muted">Менюто на кухнята за всеки учебен ден.</p>
     </div>
-    <a class="btn btn-primary" href="{% url 'daily_menus:create' %}">+ Ново дневно меню</a>
+    {% if perms.daily_menus.add_dailymenu %}<a class="btn btn-primary" href="{% url 'daily_menus:create' %}">+ Ново дневно меню</a>{% endif %}
 </div>
 
 <nav class="tabs" aria-label="Период">
@@ -41,7 +41,7 @@
     </div>
     {% include 'partials/_pagination.html' %}
 {% else %}
-    {% url 'daily_menus:create' as add_menu_url %}
+    {% if perms.daily_menus.add_dailymenu %}{% url 'daily_menus:create' as add_menu_url %}{% endif %}
     {% include 'partials/_empty_state.html' with message="Няма менюта за избрания период." action_url=add_menu_url action_label="Създай меню" %}
 {% endif %}
 {% endblock %}
