@@ -10,3 +10,10 @@ def validate_weekday(value):
 def validate_not_past(value):
     if value < timezone.localdate():
         raise ValidationError('Датата не може да бъде в миналото')
+
+
+LATIN_TO_CYRILLIC = str.maketrans('ABE', 'АВЕ')
+
+
+def normalize_class_group(value):
+    return value.strip().upper().translate(LATIN_TO_CYRILLIC)

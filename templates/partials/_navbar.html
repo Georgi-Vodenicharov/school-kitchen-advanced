@@ -18,7 +18,9 @@
             <li><a class="{% nav_active 'common' %}" href="{% url 'common:home' %}">Начало</a></li>
             <li><a class="{% nav_active 'daily_menus' %}" href="{% url 'daily_menus:list' %}">Дневно меню</a></li>
             <li><a class="{% nav_active 'menu' %}" href="{% url 'menu:dish-list' %}">Ястия</a></li>
-            <li><a class="{% nav_active 'orders' %}" href="{% url 'orders:list' %}">Поръчки</a></li>
+            {% if user.is_authenticated %}
+                <li><a class="{% nav_active 'orders' %}" href="{% url 'orders:list' %}">{% if perms.orders.change_order %}Поръчки{% else %}Моите поръчки{% endif %}</a></li>
+            {% endif %}
             {% if perms.orders.change_order %}
                 <li><a href="{% url 'orders:kitchen' %}">Кухня</a></li>
             {% endif %}

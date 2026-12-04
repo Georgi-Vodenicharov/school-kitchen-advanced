@@ -4,7 +4,7 @@
 {% block title %}Поръчка № {{ order.pk|stringformat:"04d" }}{% endblock %}
 
 {% block content %}
-<a class="back-link" href="{% url 'orders:list' %}">&larr; Към всички поръчки</a>
+<a class="back-link" href="{% url 'orders:list' %}">&larr; {% if perms.orders.change_order %}Към всички поръчки{% else %}Към моите поръчки{% endif %}</a>
 
 <div class="order-layout">
     <article class="receipt">
@@ -24,6 +24,7 @@
             <div><dt>Клас</dt><dd>{{ order.class_group }}</dd></div>
             <div><dt>За дата</dt><dd><a href="{% url 'daily_menus:detail' order.daily_menu.pk %}">{{ order.daily_menu.date|date:"d.m.Y" }}</a></dd></div>
             <div><dt>Създадена</dt><dd>{{ order.created_at|date:"d.m.Y H:i" }}</dd></div>
+            {% if perms.orders.change_order %}<div><dt>Профил</dt><dd>{{ order.user.username|default:"—" }}</dd></div>{% endif %}
         </dl>
 
         {% if items %}
@@ -34,7 +35,7 @@
                         <th class="num">Бр.</th>
                         <th class="num">Ед. цена</th>
                         <th class="num">Общо</th>
-                        {% if order.can_be_edited %}<th></th>{% endif %}
+                        {% if order.can_be_edited and order.user == user %}<th></th>{% endif %}
                     </tr>
                 </thead>
                 <tbody>
@@ -44,7 +45,7 @@
                             <td class="num">{{ item.quantity }}</td>
                             <td class="num">{{ item.unit_price|euro }}</td>
                             <td class="num">{{ item.line_total|euro }}</td>
-                            {% if order.can_be_edited %}
+                            {% if order.can_be_edited and order.user == user %}
                                 <td class="num"><a class="link-danger" href="{% url 'orders:item-delete' item.pk %}" title="Премахни">&times;</a></td>
                             {% endif %}
                         </tr>
@@ -61,7 +62,7 @@
         {% else %}
             <div class="empty-state">
                 <p>Поръчката все още е празна.</p>
-                {% if order.can_be_edited %}<a class="btn btn-accent" href="{% url 'orders:item-add' order.pk %}">+ Добави първото ястие</a>{% endif %}
+                {% if order.can_be_edited and order.user == user %}<a class="btn btn-accent" href="{% url 'orders:item-add' order.pk %}">+ Добави първото ястие</a>{% endif %}
             </div>
         {% endif %}
 
@@ -76,13 +77,13 @@
             <div class="stack">
                 {% if order.is_paid %}
                     <a class="btn btn-accent" href="{% url 'orders:receipt' order.pk %}">&#129534; Разписка</a>
-                {% elif items %}
+                {% elif items and order.user == user %}
                     <a class="btn btn-accent" href="{% url 'orders:pay' order.pk %}">&#128179; Плати {{ order.total|euro }}</a>
                 {% endif %}
-                {% if order.can_be_edited %}
+                {% if order.can_be_edited and order.user == user %}
                     <a class="btn btn-ghost" href="{% url 'orders:item-add' order.pk %}">+ Добави ястие</a>
                     <a class="btn btn-ghost" href="{% url 'orders:edit' order.pk %}">Редактирай данните</a>
-                {% else %}
+                {% elif not order.can_be_edited %}
                     <p class="muted small">Поръчката е платена и не може да се променя.</p>
                 {% endif %}
                 {% if order.is_paid and order.next_status_label and perms.orders.change_order %}

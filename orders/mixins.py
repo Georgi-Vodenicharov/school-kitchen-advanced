@@ -1,3 +1,4 @@
+from django.core.exceptions import PermissionDenied
 from django.contrib import messages
 from django.shortcuts import redirect
 
@@ -8,6 +9,8 @@ class OrderEditableRequiredMixin:
 
     def dispatch(self, request, *args, **kwargs):
         self.order = self.get_order()
+        if self.order.user != request.user:
+            raise PermissionDenied
         if not self.order.can_be_edited:
             messages.warning(request, 'Поръчката вече се обработва и не може да се променя.')
             return redirect(self.order.get_absolute_url())

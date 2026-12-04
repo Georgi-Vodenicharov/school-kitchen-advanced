@@ -23,7 +23,7 @@
 
     <dl class="facts">
         <div><dt>Клас</dt><dd>{{ profile_user.class_group|default:"—" }}</dd></div>
-        <div><dt>Имейл</dt><dd>{{ profile_user.email|default:"—" }}</dd></div>
+        <div><dt>Имейл</dt><dd style="font-size: .85rem; overflow-wrap: anywhere;">{{ profile_user.email|default:"—" }}</dd></div>
         <div><dt>Регистриран</dt><dd>{{ profile_user.date_joined|date:"d.m.Y" }}</dd></div>
         <div><dt>Последен вход</dt><dd>{{ profile_user.last_login|date:"d.m.Y H:i"|default:"—" }}</dd></div>
     </dl>

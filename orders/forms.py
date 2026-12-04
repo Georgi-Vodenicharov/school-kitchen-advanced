@@ -2,7 +2,7 @@ from django import forms
 from django.utils import timezone
 
 from common.forms import ReadOnlyFormMixin
-from common.validators import validate_not_past
+from common.validators import normalize_class_group, validate_not_past
 from daily_menus.models import DailyMenu
 from orders.models import Order, OrderItem
 
@@ -38,7 +38,7 @@ class OrderBaseForm(forms.ModelForm):
         return name
 
     def clean_class_group(self):
-        return self.cleaned_data['class_group'].strip().upper()
+        return normalize_class_group(self.cleaned_data['class_group'])
 
 
 class OrderCreateForm(OrderBaseForm):

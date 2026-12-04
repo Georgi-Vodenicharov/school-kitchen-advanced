@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 {% load kitchen_tags %}
 
-{% block title %}Поръчки{% endblock %}
+{% block title %}{% if perms.orders.change_order %}Поръчки{% else %}Моите поръчки{% endif %}{% endblock %}
 
 {% block content %}
 <div class="page-head">
     <div>
-        <h1>Поръчки</h1>
+        <h1>{% if perms.orders.change_order %}Поръчки{% else %}Моите поръчки{% endif %}</h1>
         {% with total=page_obj.paginator.count %}<p class="muted">Намерени: {{ total }}</p>{% endwith %}
     </div>
     <div class="head-actions">

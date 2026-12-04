@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
+from common.validators import normalize_class_group
 from accounts.models import SchoolUser
 
 
@@ -16,6 +17,9 @@ class SchoolUserCreationForm(UserCreationForm):
             'class_group': forms.TextInput(attrs={'placeholder': '10Б'}),
         }
 
+    def clean_class_group(self):
+        return normalize_class_group(self.cleaned_data['class_group'])
+
 
 class ProfileEditForm(forms.ModelForm):
     class Meta:
@@ -27,3 +31,6 @@ class ProfileEditForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['username'].disabled = True
+
+    def clean_class_group(self):
+        return normalize_class_group(self.cleaned_data['class_group'])

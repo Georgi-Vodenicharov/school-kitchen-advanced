@@ -13,8 +13,7 @@ from orders.forms import OrderCreateForm, OrderEditForm, OrderItemForm, OrderSta
 from orders.mixins import OrderEditableRequiredMixin
 from orders.models import Order, OrderItem
 
-
-class OrderListView(SortableListMixin, ListView):
+class OrderListView(LoginRequiredMixin, SortableListMixin, ListView):
     model = Order
     template_name = 'orders/order_list.html'
     context_object_name = 'orders'
@@ -24,6 +23,8 @@ class OrderListView(SortableListMixin, ListView):
 
     def get_queryset(self):
         queryset = super().get_queryset().select_related('daily_menu').prefetch_related('items')
+        if not self.request.user.has_perm('orders.change_order'):
+            queryset = queryset.filter(user=self.request.user)
         params = self.request.GET
 
         query = params.get('q', '').strip()
@@ -46,10 +47,16 @@ class OrderListView(SortableListMixin, ListView):
         return context
 
 
-class OrderDetailView(DetailView):
+class OrderDetailView(LoginRequiredMixin, DetailView):
     model = Order
     template_name = 'orders/order_detail.html'
     context_object_name = 'order'
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        if not self.request.user.has_perm('orders.change_order'):
+            queryset = queryset.filter(user=self.request.user)
+        return queryset
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -185,10 +192,16 @@ class OrderPaymentView(OrderEditableRequiredMixin, FormView):
         return redirect('orders:receipt', pk=self.order.pk)
 
 
-class OrderReceiptView(DetailView):
+class OrderReceiptView(LoginRequiredMixin, DetailView):
     model = Order
     template_name = 'orders/order_receipt.html'
     context_object_name = 'order'
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        if not self.request.user.has_perm('orders.change_order'):
+            queryset = queryset.filter(user=self.request.user)
+        return queryset
 
     def get(self, request, *args, **kwargs):
         self.object = self.get_object()

@@ -21,7 +21,9 @@
             <p class="footer-title">Поръчки</p>
             <ul>
                 <li><a href="{% url 'orders:create' %}">Нова поръчка</a></li>
-                <li><a href="{% url 'orders:list' %}">Всички поръчки</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'orders:list' %}">{% if perms.orders.change_order %}Всички поръчки{% else %}Моите поръчки{% endif %}</a></li>
+                {% endif %}
                 {% if perms.orders.change_order %}<li><a href="{% url 'orders:kitchen' %}">Табло на кухнята</a></li>{% endif %}
             </ul>
         </div>
@@ -34,6 +36,6 @@
         </div>
     </div>
     <div class="container footer-bottom">
-        <small>&copy; {% now "Y" %} Училищна кухня · Учебен проект по Django Basics</small>
+        <small>&copy; {% now "Y" %} Училищна кухня · Учебен проект по Django Advanced</small>
     </div>
 </footer>
