@@ -8,4 +8,5 @@ urlpatterns = [
     path('daily/', include('daily_menus.urls')),
     path('orders/', include('orders.urls')),
     path('accounts/', include('accounts.urls')),
+    path('api/', include('api.urls')),
 ]
