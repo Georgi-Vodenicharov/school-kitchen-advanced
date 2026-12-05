@@ -24,9 +24,10 @@ class SchoolUserCreationForm(UserCreationForm):
 class ProfileEditForm(forms.ModelForm):
     class Meta:
         model = SchoolUser
-        fields = ('username', 'first_name', 'last_name', 'email', 'class_group')
+        fields = ('username', 'first_name', 'last_name', 'email', 'class_group', 'avatar')
         labels = {'username': 'Потребителско име', 'first_name': 'Име',
-                  'last_name': 'Фамилия', 'email': 'Имейл', 'class_group': 'Клас'}
+                  'last_name': 'Фамилия', 'email': 'Имейл', 'class_group': 'Клас',
+                  'avatar': 'Профилна снимка'}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

@@ -8,7 +8,9 @@
 
 <article class="detail">
     <div class="detail-photo">
-        {% if dish.image_url %}
+        {% if dish.image %}
+            <img src="{{ dish.image.url }}" alt="{{ dish.name }}">
+        {% elif dish.image_url %}
             <img src="{{ dish.image_url }}" alt="{{ dish.name }}">
         {% else %}
             <span class="photo-placeholder big">{{ dish.name|first|upper }}</span>

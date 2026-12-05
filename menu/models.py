@@ -67,11 +67,13 @@ class Dish(TimeStampedModel):
         validators=[MaxValueValidator(3000)],
     )
     image_url = models.URLField(blank=True)
+    image = models.ImageField(upload_to='dishes/', blank=True)
     is_vegetarian = models.BooleanField(default=False)
     is_available = models.BooleanField(default=True)
 
     class Meta:
         ordering = ['name']
+        verbose_name_plural = 'dishes'
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(price__gt=0),

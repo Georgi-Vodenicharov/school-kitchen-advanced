@@ -2,7 +2,7 @@
     Преизползваема форма.
     Очаква: form; по желание: submit_label, cancel_url, danger
 {% endcomment %}
-<form method="post" class="form-card" novalidate>
+<form method="post" class="form-card" enctype="multipart/form-data" novalidate>
     {% csrf_token %}
 
     {% if form.non_field_errors %}

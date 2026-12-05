@@ -5,7 +5,7 @@
 {% block content %}
 <section class="profile-card card card-pad">
     <div class="profile-head">
-        <span class="avatar big" aria-hidden="true">{{ profile_user.username|first|upper }}</span>
+        <span class="avatar big" aria-hidden="true">{% if profile_user.avatar %}<img src="{{ profile_user.avatar.url }}" alt="">{% else %}{{ profile_user.username|first|upper }}{% endif %}</span>
         <div>
             <p class="eyebrow">Моят профил</p>
             <h1>{{ profile_user.get_full_name|default:profile_user.username }}</h1>

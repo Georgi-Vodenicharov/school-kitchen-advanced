@@ -13,8 +13,7 @@ class SchoolUser(AbstractUser):
         )],
         help_text='Само за ученици. Персоналът на кухнята оставя полето празно.',
     )
+    avatar = models.ImageField(upload_to='avatars/', blank=True)
 
     def __str__(self):
         return self.username
-
-

@@ -1,7 +1,9 @@
 {% load kitchen_tags %}
 <article class="card dish-card{% if not dish.is_available %} is-unavailable{% endif %}">
     <a href="{% url 'menu:dish-detail' dish.pk %}" class="dish-photo">
-        {% if dish.image_url %}
+        {% if dish.image %}
+            <img src="{{ dish.image.url }}" alt="{{ dish.name }}" loading="lazy">
+        {% elif dish.image_url %}
             <img src="{{ dish.image_url }}" alt="{{ dish.name }}" loading="lazy">
         {% else %}
             <span class="photo-placeholder">{{ dish.name|first|upper }}</span>

@@ -19,6 +19,7 @@ class DishForm(UniqueNameFormMixin, forms.ModelForm):
             'weight_grams': 'Грамаж (г)',
             'calories': 'Калории (kcal)',
             'image_url': 'Снимка (URL)',
+            'image': 'Снимка (файл)',
             'is_vegetarian': 'Вегетарианско',
             'is_available': 'Предлага се',
         }
@@ -26,6 +27,7 @@ class DishForm(UniqueNameFormMixin, forms.ModelForm):
             'allergens': 'Отметни всички алергени, които съдържа ястието.',
             'is_available': 'Махни отметката, ако ястието временно не се приготвя.',
             'image_url': 'Директен линк към снимка (по желание).',
+            'image': 'Качи снимка от компютъра (JPG или PNG).',
         }
         widgets = {
             'name': forms.TextInput(attrs={'placeholder': 'напр. Боб чорба'}),
