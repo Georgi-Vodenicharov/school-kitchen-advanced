@@ -1,9 +1,14 @@
+import asyncio
+
 from django.contrib.auth.mixins import PermissionRequiredMixin, LoginRequiredMixin
 from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
+from django.core.exceptions import PermissionDenied
 from django.db.models import Q
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
+from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views import View
 from django.views.generic import CreateView, DeleteView, DetailView, FormView, ListView, TemplateView, UpdateView
@@ -12,6 +17,7 @@ from common.mixins import SortableListMixin
 from orders.forms import OrderCreateForm, OrderEditForm, OrderItemForm, OrderStatusForm, PaymentForm
 from orders.mixins import OrderEditableRequiredMixin
 from orders.models import Order, OrderItem
+
 
 class OrderListView(LoginRequiredMixin, SortableListMixin, ListView):
     model = Order
@@ -230,3 +236,20 @@ class KitchenBoardView(PermissionRequiredMixin, TemplateView):
             for status in self.board_statuses
         ]
         return context
+
+
+class KitchenStatsView(View):
+    async def get(self, request):
+        user = await request.auser()
+        if not await user.ahas_perm('orders.change_order'):
+            raise PermissionDenied
+
+        paid = Order.objects.filter(paid_at__isnull=False)
+        new, preparing, ready, today = await asyncio.gather(
+            paid.filter(status=Order.Status.NEW).acount(),
+            paid.filter(status=Order.Status.PREPARING).acount(),
+            paid.filter(status=Order.Status.READY).acount(),
+            Order.objects.filter(daily_menu__date=timezone.localdate()).acount(),
+        )
+        return JsonResponse({'new': new, 'preparing': preparing, 'ready': ready, 'today': today})
+

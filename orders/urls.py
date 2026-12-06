@@ -8,6 +8,7 @@ urlpatterns = [
     path('', views.OrderListView.as_view(), name='list'),
     path('add/', views.OrderCreateView.as_view(), name='create'),
     path('kitchen/', views.KitchenBoardView.as_view(), name='kitchen'),
+    path('kitchen/stats/', views.KitchenStatsView.as_view(), name='kitchen-stats'),
     path('<int:pk>/', views.OrderDetailView.as_view(), name='detail'),
     path('<int:pk>/edit/', views.OrderUpdateView.as_view(), name='edit'),
     path('<int:pk>/delete/', views.OrderDeleteView.as_view(), name='delete'),
