@@ -2,14 +2,12 @@
 
 {% block title %}Табло на кухнята{% endblock %}
 
-{% block extra_head %}<meta http-equiv="refresh" content="15">{% endblock %}
-
 {% block content %}
 <div class="page-head">
     <div>
         <h1>&#128104;&#8205;&#127859; Табло на кухнята</h1>
         <p class="muted">Платените поръчки по статус. Натисни бутона на картата, за да я преместиш към следващия етап.</p>
-        <p class="small muted">&#8635; Страницата се обновява автоматично на всеки 15 секунди.</p>
+        <p class="small muted">&#8635; Таблото проверява за промени на всеки 15 секунди и се обновява само при нова поръчка. Поръчки за днес: <strong id="today-count">…</strong></p>
     </div>
     <a class="btn btn-ghost" href="{% url 'orders:list' %}?status=served">Получени поръчки</a>
 </div>
@@ -31,4 +29,31 @@
         </section>
     {% endfor %}
 </div>
+
+<script>
+    (function () {
+        const statsUrl = "{% url 'orders:kitchen-stats' %}";
+        const todayEl = document.getElementById('today-count');
+        let last = null;
+
+        async function checkStats() {
+            try {
+                const response = await fetch(statsUrl, {headers: {'Accept': 'application/json'}});
+                if (!response.ok) return;
+                const stats = await response.json();
+                todayEl.textContent = stats.today;
+                const key = [stats.new, stats.preparing, stats.ready].join('-');
+                if (last !== null && key !== last) {
+                    window.location.reload();
+                }
+                last = key;
+            } catch (error) {
+                /* няма връзка: опитваме пак след 15 секунди */
+            }
+        }
+
+        checkStats();
+        setInterval(checkStats, 15000);
+    })();
+</script>
 {% endblock %}
