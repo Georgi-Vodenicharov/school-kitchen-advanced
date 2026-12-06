@@ -1,0 +1,41 @@
+{% load static %}<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Грешка в сървъра · Училищна кухня</title>
+    <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% comment %}
+        Самостоятелна страница: при грешка 500 Django не подава потребител и заявка,
+        затова тук няма навигация и меню, а само най-нужното.
+    {% endcomment %}
+    <header class="site-header">
+        <nav class="container navbar">
+            <a class="brand" href="/">
+                <img class="brand-logo" src="{% static 'img/kitchen-logo.svg' %}" alt="Лого на Училищна кухня" width="64" height="64">
+                <span class="brand-text">
+                    <strong>Училищна кухня</strong>
+                    <small>ПГ по МСС „Пейо К. Яворов“</small>
+                </span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="container page">
+        <section class="error-page">
+            <p class="error-code">5<img src="{% static 'img/kitchen-logo.svg' %}" alt="" aria-hidden="true" style="height: .85em; width: auto;">0</p>
+            <h1>Нещо в кухнята се обърка.</h1>
+            <p class="lead">Възникна грешка в сървъра. Опитай отново след малко. Ако проблемът продължава, обърни се към администратора.</p>
+            <div class="hero-actions center">
+                <a class="btn btn-primary" href="/">Към началото</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
