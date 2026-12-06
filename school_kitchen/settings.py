@@ -142,6 +142,21 @@ WHITENOISE_USE_FINDERS = True
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = Path(os.getenv('MEDIA_ROOT', BASE_DIR / 'media'))
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+}
+
+if os.getenv('AZURE_ACCOUNT_NAME'):
+    STORAGES['default'] = {
+        'BACKEND': 'storages.backends.azure_storage.AzureStorage',
+        'OPTIONS': {
+            'account_name': os.getenv('AZURE_ACCOUNT_NAME'),
+            'account_key': os.getenv('AZURE_ACCOUNT_KEY'),
+            'azure_container': os.getenv('AZURE_CONTAINER', 'media'),
+        },
+    }
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
